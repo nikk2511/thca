@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Core Association | Driven by Data, Powered by People</title>
+    <meta name="description"
+        content="Premier corporate agency for HR Consulting, IT Services, and Performance Marketing. Partner with the top 1% of global talent.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1'
+                        },
+                        gold: {
+                            400: '#D4B872',
+                            500: '#C9A962',
+                            600: '#B89A52',
+                            700: '#A78B42'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        .tilt-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+        }
+
+        .tilt-card:hover .tilt-glare {
+            opacity: 1;
+        }
+
+        #preloader {
+            transition: opacity 0.5s ease-out;
+        }
+
+        .nav-dropdown {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover .nav-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Pop-in Sticky Navigation */
+        #navbar {
+            transition: transform 0.3s ease-in-out, background 0.3s ease;
+        }
+
+        #navbar.nav-hidden {
+            transform: translateY(-100%);
+        }
+
+        #navbar.nav-sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        #navbar.nav-visible {
+            transform: translateY(0);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .float-animation {
+            animation: heroFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: translateY(-15px) rotate(1deg) scale(1.02);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(0deg) scale(1.03);
+            }
+
+            75% {
+                transform: translateY(-15px) rotate(-1deg) scale(1.02);
+            }
+        }
+
+        .hero-glow {
+            animation: heroGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% {
+                opacity: 0.4;
+                transform: scale(0.95);
+                filter: blur(40px);
+            }
+
+            100% {
+                opacity: 0.7;
+                transform: scale(1.05);
+                filter: blur(60px);
+            }
+        }
+
+        .hero-image {
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.05);
+        }
+
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .view-hidden {
+            display: none;
+        }
+
+        #canvas-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Service Card Enhanced Hover Effects */
+        .service-card {
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            margin: 0;
+        }
+
+        /* Blue background overlay (::before) */
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0047AB 0%, #003380 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 0;
+            border-radius: inherit;
+        }
+
+        /* Glass Shine Reflection (::after) */
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent);
+            transform: skewX(-25deg);
+            z-index: 3;
+            transition: none;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Glass Shine Sweep Animation */
+        .service-card:hover::after {
+            animation: shine-sweep 0.6s ease-in-out;
+        }
+
+        @keyframes shine-sweep {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 150%;
+            }
+        }
+
+        /* Pulsing Glow Animation */
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 71, 171, 0.4), 0 25px 50px -12px rgba(0, 71, 171, 0.35);
+            }
+
+            50% {
+                box-shadow: 0 0 35px rgba(0, 71, 171, 0.6), 0 25px 50px -12px rgba(0, 71, 171, 0.45);
+            }
+        }
+
+        .service-card>* {
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Icon and Button bounce effect with spring easing */
+        .service-card>div:first-child,
+        .service-card .learn-more-btn {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: transparent !important;
+            background-color: transparent !important;
+            animation: glow-pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Content pop-in bounce effect */
+        .service-card:hover>div:first-child {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .service-card:hover .learn-more-btn {
+            transform: scale(1.05);
+            background: white !important;
+            color: #0047AB !important;
+            border-color: white !important;
+        }
+
+        .service-card:hover>div:first-child i {
+            color: white !important;
+        }
+
+        .service-card:hover h4,
+        .service-card:hover p {
+            color: white !important;
+        }
+
+        .service-card:hover .service-icon-wrapper {
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .service-card:hover .service-icon-wrapper i {
+            color: white !important;
+        }
+
+        /* Feature Card Hover Effect (Unmatched Excellence Section) */
+        .feature-card {
+            position: relative;
+            width: 100%;
+            margin: 0;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0047AB 0%, #003380 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 0;
+            border-radius: inherit;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card>* {
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 71, 171, 0.25) !important;
+            background-color: transparent !important;
+        }
+
+        .feature-card:hover h3,
+        .feature-card:hover p {
+            color: white !important;
+        }
+
+        .feature-card:hover>div:first-child {
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Vanilla-tilt glare styling */
+        .feature-card .js-tilt-glare {
+            border-radius: 1rem;
+        }
+
+        /* ============================================
+           MOBILE RESPONSIVE STYLES
+           ============================================ */
+
+        /* Tablets and below (768px) */
+        @media (max-width: 768px) {
+
+            /* Reduce section padding */
+            .py-24 {
+                padding-top: 4rem !important;
+                padding-bottom: 4rem !important;
+            }
+
+            /* Navbar adjustments */
+            #navbar .h-24 {
+                height: 4.5rem;
+            }
+
+            /* Hero section mobile centering */
+            .hero-mobile-center {
+                text-align: center !important;
+            }
+
+            /* Service cards - reduce hover scale on touch devices */
+            .service-card:hover {
+                transform: translateY(-5px) scale(1.01);
+            }
+
+            /* Feature cards - disable tilt on mobile for better UX */
+            .feature-card {
+                transform: none !important;
+            }
+
+            /* Touch-friendly button sizing */
+            button,
+            .learn-more-btn,
+            a[href="#contact"] {
+                min-height: 44px;
+            }
+
+            /* Footer grid mobile */
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                text-align: center;
+            }
+        }
+
+        /* Small phones and below (640px) */
+        @media (max-width: 640px) {
+
+            /* Further reduce section padding */
+            .py-24 {
+                padding-top: 3rem !important;
+                padding-bottom: 3rem !important;
+            }
+
+            /* Hero adjustments */
+            .hero-title {
+                font-size: 2rem !important;
+                line-height: 1.2 !important;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem !important;
+            }
+
+            /* Full-width buttons on mobile */
+            .mobile-full-width {
+                width: 100% !important;
+            }
+
+            /* Service cards full width */
+            .service-card {
+                padding: 1.25rem !important;
+            }
+
+            /* Reduce icon sizes */
+            .w-16.h-16 {
+                width: 3rem !important;
+                height: 3rem !important;
+            }
+
+            .w-14.h-14 {
+                width: 2.75rem !important;
+                height: 2.75rem !important;
+            }
+
+            /* Typography scaling */
+            .text-4xl {
+                font-size: 1.75rem !important;
+            }
+
+            .text-5xl {
+                font-size: 2rem !important;
+            }
+
+            /* Accordion/FAQ mobile */
+            .accordion-header {
+                padding: 1rem !important;
+            }
+
+            /* Contact form */
+            .contact-form input,
+            .contact-form textarea {
+                font-size: 16px !important;
+                /* Prevents iOS zoom on focus */
+            }
+        }
+
+        /* Extra small phones (480px and below) */
+        @media (max-width: 480px) {
+
+            /* Container padding */
+            .px-4 {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+
+            /* Hero section compact */
+            .hero-badge {
+                font-size: 0.75rem !important;
+                padding: 0.5rem 0.75rem !important;
+            }
+
+            /* Buttons compact */
+            .px-8 {
+                padding-left: 1.25rem !important;
+                padding-right: 1.25rem !important;
+            }
+
+            .py-4 {
+                padding-top: 0.875rem !important;
+                padding-bottom: 0.875rem !important;
+            }
+
+            /* Service card buttons */
+            .learn-more-btn {
+                padding: 0.5rem 0.875rem !important;
+                font-size: 0.75rem !important;
+            }
+
+            /* Stats counters */
+            .counter {
+                font-size: 2rem !important;
+            }
+
+            /* Footer social icons */
+            .w-10.h-10 {
+                width: 2.5rem !important;
+                height: 2.5rem !important;
+            }
+        }
+
+        /* Very small phones (375px and below) */
+        @media (max-width: 375px) {
+
+            /* Minimal spacing */
+            .gap-8 {
+                gap: 1.5rem !important;
+            }
+
+            .gap-6 {
+                gap: 1rem !important;
+            }
+
+            .gap-4 {
+                gap: 0.75rem !important;
+            }
+
+            /* Text scaling */
+            .text-4xl {
+                font-size: 1.5rem !important;
+            }
+
+            .text-2xl {
+                font-size: 1.25rem !important;
+            }
+
+            .text-xl {
+                font-size: 1rem !important;
+            }
+
+            /* Navbar logo compact */
+            #navbar img {
+                height: 2.5rem !important;
+            }
+
+            /* Button text */
+            .text-lg {
+                font-size: 0.875rem !important;
+            }
+        }
+
+        /* Prevent horizontal overflow globally */
+        html,
+        body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        /* Ensure images are fluid */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Touch device hover state improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .service-card:hover {
+                transform: none;
+                animation: none;
+            }
+
+            .feature-card:hover {
+                transform: none;
+            }
+
+            .nav-item:hover .nav-dropdown {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* ============================================
+           PREMIUM MOBILE NAVIGATION DRAWER
+           ============================================ */
+
+        /* Mobile Navbar (below 768px) */
+        @media (max-width: 767px) {
+
+            /* Compact navbar header on mobile */
+            #navbar .h-24 {
+                height: 64px !important;
+            }
+
+            #navbar .flex.items-center {
+                justify-content: space-between;
+            }
+
+            /* Logo sizing on mobile */
+            #navbar .h-14 {
+                height: 40px !important;
+            }
+
+            #navbar .text-xs {
+                font-size: 0.625rem !important;
+            }
+
+            #navbar .text-\[9px\] {
+                font-size: 7px !important;
+            }
+
+            /* Hamburger button styling */
+            #mobile-menu-btn {
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                transition: all 0.3s ease;
+            }
+
+            #mobile-menu-btn:active {
+                background: rgba(255, 255, 255, 0.2);
+                transform: scale(0.95);
+            }
+
+            #mobile-menu-btn i {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Mobile Navigation Drawer */
+        #mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            height: 100dvh;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(15, 23, 42, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 9999;
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #mobile-menu.open {
+            right: 0;
+        }
+
+        /* Backdrop overlay */
+        #mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        #mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Body scroll lock when menu open */
+        body.menu-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+        }
+
+        /* Mobile menu inner styling */
+        #mobile-menu .mobile-menu-inner {
+            padding: 80px 24px 40px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        /* Close button inside drawer */
+        #mobile-menu-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        #mobile-menu-close:active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0.9);
+        }
+
+        /* Mobile menu links */
+        #mobile-menu .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.125rem;
+            font-weight: 500;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            min-height: 52px;
+        }
+
+        #mobile-menu .nav-link:active {
+            background: rgba(14, 165, 233, 0.2);
+            color: #0ea5e9;
+        }
+
+        #mobile-menu .nav-link i {
+            width: 24px;
+            margin-right: 16px;
+            text-align: center;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Mobile CTA button */
+        #mobile-menu .mobile-cta {
+            margin-top: auto;
+            padding-top: 32px;
+        }
+
+        #mobile-menu .mobile-cta a {
+            display: block;
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #C9A962 0%, #B89A52 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: center;
+            border-radius: 50px;
+            min-height: 52px;
+            box-shadow: 0 8px 24px rgba(201, 169, 98, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        #mobile-menu .mobile-cta a:active {
+            transform: scale(0.98);
+            box-shadow: 0 4px 16px rgba(201, 169, 98, 0.4);
+        }
+
+        /* ============================================
+           MOBILE HERO SECTION (360-430px optimized)
+           ============================================ */
+
+        @media (max-width: 430px) {
+
+            /* Hero section mobile-first optimization */
+            .hero-section-mobile {
+                padding-top: 100px !important;
+                padding-bottom: 60px !important;
+                min-height: calc(100vh - 64px);
+                display: flex;
+                align-items: center;
+            }
+
+            /* Hero badge mobile */
+            .hero-badge {
+                font-size: 0.65rem !important;
+                padding: 8px 12px !important;
+                margin-bottom: 20px !important;
+            }
+
+            /* Hero title mobile */
+            .hero-title {
+                font-size: 1.875rem !important;
+                line-height: 1.15 !important;
+                margin-bottom: 16px !important;
+            }
+
+            /* Hero subtitle mobile */
+            .hero-subtitle {
+                font-size: 0.9375rem !important;
+                line-height: 1.6 !important;
+                margin-bottom: 28px !important;
+                padding: 0 8px;
+            }
+
+            /* Hero CTA container mobile */
+            .hero-cta-container {
+                display: flex;
+                flex-direction: column;
+                gap: 12px !important;
+                width: 100%;
+                padding: 0 8px;
+            }
+
+            /* Hero CTA buttons mobile */
+            .hero-cta-container a {
+                width: 100% !important;
+                min-height: 52px !important;
+                padding: 14px 24px !important;
+                font-size: 0.9375rem !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .hero-cta-container a i {
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Small phones (360px) */
+        @media (max-width: 375px) {
+            .hero-title {
+                font-size: 1.625rem !important;
+            }
+
+            .hero-subtitle {
+                font-size: 0.875rem !important;
+            }
+
+            .hero-badge {
+                font-size: 0.6rem !important;
+            }
+        }
+
+        /* ============================================
+           MOBILE SERVICES ACCORDION MENU
+           ============================================ */
+
+        /* Services accordion container */
+        #mobile-menu .services-accordion {
+            margin-bottom: 8px;
+        }
+
+        /* Services toggle button */
+        #mobile-menu .services-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 16px 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.125rem;
+            font-weight: 500;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            min-height: 52px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        #mobile-menu .services-toggle:active {
+            background: rgba(14, 165, 233, 0.15);
+        }
+
+        #mobile-menu .services-toggle .toggle-icon {
+            width: 24px;
+            margin-right: 16px;
+            text-align: center;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #mobile-menu .services-toggle .toggle-label {
+            flex: 1;
+        }
+
+        #mobile-menu .services-toggle .toggle-chevron {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            transition: transform 0.25s ease;
+        }
+
+        #mobile-menu .services-toggle.active .toggle-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Services categories container */
+        #mobile-menu .services-categories {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding-left: 20px;
+        }
+
+        #mobile-menu .services-categories.open {
+            max-height: 2000px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        /* Category accordion */
+        #mobile-menu .category-item {
+            margin-bottom: 4px;
+        }
+
+        #mobile-menu .category-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 12px 16px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            min-height: 48px;
+            background: rgba(255, 255, 255, 0.03);
+            border: none;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        #mobile-menu .category-toggle:active {
+            background: rgba(14, 165, 233, 0.2);
+        }
+
+        #mobile-menu .category-toggle .cat-icon {
+            width: 20px;
+            margin-right: 12px;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #0ea5e9;
+        }
+
+        #mobile-menu .category-toggle .cat-label {
+            flex: 1;
+        }
+
+        #mobile-menu .category-toggle .cat-chevron {
+            font-size: 0.625rem;
+            color: rgba(255, 255, 255, 0.4);
+            transition: transform 0.25s ease;
+        }
+
+        #mobile-menu .category-toggle.active .cat-chevron {
+            transform: rotate(180deg);
+            color: #0ea5e9;
+        }
+
+        #mobile-menu .category-toggle.active {
+            background: rgba(14, 165, 233, 0.15);
+            color: #0ea5e9;
+        }
+
+        /* Sub-services list */
+        #mobile-menu .sub-services {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease-out;
+            padding-left: 32px;
+        }
+
+        #mobile-menu .sub-services.open {
+            max-height: 600px;
+            transition: max-height 0.3s ease-in;
+        }
+
+        #mobile-menu .sub-service-link {
+            display: block;
+            padding: 10px 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8125rem;
+            font-weight: 400;
+            border-radius: 8px;
+            transition: all 0.15s ease;
+            min-height: 44px;
+            line-height: 1.4;
+        }
+
+        #mobile-menu .sub-service-link:active {
+            background: rgba(14, 165, 233, 0.15);
+            color: #0ea5e9;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <!-- PRELOADER -->
+    <div id="preloader" class="fixed inset-0 bg-white z-[9999] flex items-center justify-center">
+        <div class="text-center flex flex-col items-center">
+            <div class="w-16 h-16 border-4 border-brand-600 border-t-transparent rounded-full spin mx-auto mb-4"></div>
+            <img src="logo.png" alt="Talent Core Association" class="h-16 mb-2">
+            <span class="text-base font-bold tracking-wide" style="color: #C9A962;">Talent Core Association</span>
+            <span class="text-xs font-light tracking-wider mt-1" style="color: #D4B872;">Generating Leads and
+                Sales</span>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center h-24 py-1">
+                <a href="#" onclick="return router.navigate('home-view', event)"
+                    class="flex flex-col items-center group leading-tight">
+                    <img src="logo.png" alt="Talent Core Association"
+                        class="h-14 transition-transform group-hover:scale-105">
+                    <span class="text-xs font-bold tracking-wide -mt-1" style="color: #C9A962;">Talent Core
+                        Association</span>
+                    <span class="text-[9px] font-light tracking-wider" style="color: #D4B872;">Generating Leads and
+                        Sales</span>
+                </a>
+                <div class="hidden lg:flex items-center space-x-5 ml-auto">
+                    <a href="#" onclick="return router.navigate('home-view', event)"
+                        class="text-white/90 hover:text-brand-500 transition">Home</a>
+                    <!-- HR Consulting Dropdown -->
+                    <div class="nav-item relative">
+                        <button class="text-white/90 hover:text-brand-500 transition flex items-center gap-1">HR
+                            Consulting <i class="fas fa-chevron-down text-xs"></i></button>
+                        <div
+                            class="nav-dropdown absolute top-full left-0 mt-2 w-64 glass-dark rounded-xl p-2 shadow-xl">
+                            <a href="#" onclick="return router.showService('hr-solutions', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">HR
+                                Solutions & Consulting</a>
+                            <a href="#" onclick="return router.showService('rpo', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Recruitment
+                                Process Outsourcing</a>
+                            <a href="#" onclick="return router.showService('managed-services', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Managed
+                                Services</a>
+                            <a href="#" onclick="return router.showService('staffing-solutions', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Staffing
+                                Solutions</a>
+                        </div>
+                    </div>
+                    <!-- IT Services Dropdown -->
+                    <div class="nav-item relative">
+                        <button class="text-white/90 hover:text-brand-500 transition flex items-center gap-1">IT
+                            Services <i class="fas fa-chevron-down text-xs"></i></button>
+                        <div
+                            class="nav-dropdown absolute top-full left-0 mt-2 w-56 glass-dark rounded-xl p-2 shadow-xl">
+                            <a href="#" onclick="return router.showService('app-development', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">App
+                                Development</a>
+                            <a href="#" onclick="return router.showService('website-development', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Website
+                                Development</a>
+                            <a href="#" onclick="return router.showService('cloud-services', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Cloud
+                                Services</a>
+                            <a href="#" onclick="return router.showService('crm', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">CRM</a>
+                        </div>
+                    </div>
+                    <!-- BPO Dropdown -->
+                    <div class="nav-item relative">
+                        <button class="text-white/90 hover:text-brand-500 transition flex items-center gap-1">BPO <i
+                                class="fas fa-chevron-down text-xs"></i></button>
+                        <div
+                            class="nav-dropdown absolute top-full left-0 mt-2 w-56 glass-dark rounded-xl p-2 shadow-xl">
+                            <a href="#" onclick="return router.showService('insurance', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Insurance
+                                Agencies</a>
+                            <a href="#" onclick="return router.showService('healthcare', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Health
+                                Care</a>
+                            <a href="#" onclick="return router.showService('fintech', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Fintech
+                                Companies</a>
+                            <a href="#" onclick="return router.showService('saas-tech', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">SaaS &
+                                Tech</a>
+                        </div>
+                    </div>
+                    <!-- Marketing Dropdown -->
+                    <div class="nav-item relative">
+                        <button class="text-white/90 hover:text-brand-500 transition flex items-center gap-1">Marketing
+                            <i class="fas fa-chevron-down text-xs"></i></button>
+                        <div
+                            class="nav-dropdown absolute top-full left-0 mt-2 w-56 glass-dark rounded-xl p-2 shadow-xl">
+                            <a href="#" onclick="return router.showService('performance-marketing', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Performance
+                                Marketing</a>
+                            <a href="#" onclick="return router.showService('website-development', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Website
+                                Development</a>
+                            <a href="#" onclick="return router.showService('social-media-marketing', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Social
+                                Media Marketing</a>
+                            <a href="#" onclick="return router.showService('seo-services', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">SEO</a>
+                            <a href="#" onclick="return router.showService('content-marketing', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Content
+                                Marketing</a>
+                            <a href="#" onclick="return router.showService('influencer-marketing', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Influencer
+                                Marketing</a>
+                            <a href="#" onclick="return router.showService('email-marketing', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Email
+                                Marketing</a>
+                        </div>
+                    </div>
+                    <!-- Local Businesses Dropdown -->
+                    <div class="nav-item relative">
+                        <button class="text-white/90 hover:text-brand-500 transition flex items-center gap-1">Local
+                            Businesses <i class="fas fa-chevron-down text-xs"></i></button>
+                        <div
+                            class="nav-dropdown absolute top-full left-0 mt-2 w-56 glass-dark rounded-xl p-2 shadow-xl">
+                            <a href="#" onclick="return router.showService('plumbing', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Plumbing
+                                Services</a>
+                            <a href="#" onclick="return router.showService('hvac', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">HVAC
+                                Companies</a>
+                            <a href="#" onclick="return router.showService('roofing', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Roofing
+                                Companies</a>
+                            <a href="#" onclick="return router.showService('real-estate', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Real
+                                Estate Agents</a>
+                            <a href="#" onclick="return router.showService('legal', event)"
+                                class="block px-4 py-3 text-white/80 hover:bg-white/10 rounded-lg transition">Legal/Law
+                                Firms</a>
+                        </div>
+                    </div>
+                    <a href="#contact" class="text-white/90 hover:text-brand-500 transition">Contact</a>
+                </div>
+                <a href="#contact"
+                    onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'});"
+                    class="hidden lg:inline-flex ml-6 px-6 py-3 bg-gold-500 hover:bg-gold-600 text-white font-semibold rounded-full transition shadow-lg shadow-gold-500/30">Get
+                    Started</a>
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Backdrop Overlay -->
+    <div id="mobile-menu-overlay"></div>
+
+    <!-- Premium Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden">
+        <button id="mobile-menu-close"><i class="fas fa-times"></i></button>
+        <div class="mobile-menu-inner">
+            <nav class="flex-1" style="overflow-y: auto;">
+                <!-- Home -->
+                <a href="#" onclick="closeMobileMenu(); return router.navigate('home-view', event)" class="nav-link">
+                    <i class="fas fa-home"></i>Home
+                </a>
+
+                <!-- Services Accordion -->
+                <div class="services-accordion">
+                    <button class="services-toggle" onclick="toggleServicesMenu()">
+                        <i class="fas fa-th-large toggle-icon"></i>
+                        <span class="toggle-label">Services</span>
+                        <i class="fas fa-chevron-down toggle-chevron"></i>
+                    </button>
+
+                    <div class="services-categories" id="services-categories">
+                        <!-- HR Consulting -->
+                        <div class="category-item">
+                            <button class="category-toggle" onclick="toggleCategory(this)">
+                                <i class="fas fa-users cat-icon"></i>
+                                <span class="cat-label">HR Consulting</span>
+                                <i class="fas fa-chevron-down cat-chevron"></i>
+                            </button>
+                            <div class="sub-services">
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('hr-solutions', event)"
+                                    class="sub-service-link">HR Solutions & Consulting</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('rpo', event)"
+                                    class="sub-service-link">Recruitment Process Outsourcing</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('managed-services', event)"
+                                    class="sub-service-link">Managed Services</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('staffing-solutions', event)"
+                                    class="sub-service-link">Staffing Solutions</a>
+                            </div>
+                        </div>
+
+                        <!-- IT Services -->
+                        <div class="category-item">
+                            <button class="category-toggle" onclick="toggleCategory(this)">
+                                <i class="fas fa-laptop-code cat-icon"></i>
+                                <span class="cat-label">IT Services</span>
+                                <i class="fas fa-chevron-down cat-chevron"></i>
+                            </button>
+                            <div class="sub-services">
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('app-development', event)"
+                                    class="sub-service-link">App Development</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('website-development', event)"
+                                    class="sub-service-link">Website Development</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('cloud-services', event)"
+                                    class="sub-service-link">Cloud Services</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('crm', event)"
+                                    class="sub-service-link">CRM</a>
+                            </div>
+                        </div>
+
+                        <!-- BPO -->
+                        <div class="category-item">
+                            <button class="category-toggle" onclick="toggleCategory(this)">
+                                <i class="fas fa-headset cat-icon"></i>
+                                <span class="cat-label">BPO</span>
+                                <i class="fas fa-chevron-down cat-chevron"></i>
+                            </button>
+                            <div class="sub-services">
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('insurance', event)"
+                                    class="sub-service-link">Insurance Agencies</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('healthcare', event)"
+                                    class="sub-service-link">Health Care</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('fintech', event)"
+                                    class="sub-service-link">Fintech Companies</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('saas-tech', event)"
+                                    class="sub-service-link">SaaS & Tech</a>
+                            </div>
+                        </div>
+
+                        <!-- Marketing -->
+                        <div class="category-item">
+                            <button class="category-toggle" onclick="toggleCategory(this)">
+                                <i class="fas fa-bullhorn cat-icon"></i>
+                                <span class="cat-label">Marketing</span>
+                                <i class="fas fa-chevron-down cat-chevron"></i>
+                            </button>
+                            <div class="sub-services">
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('performance-marketing', event)"
+                                    class="sub-service-link">Performance Marketing</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('website-development', event)"
+                                    class="sub-service-link">Website Development</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('social-media-marketing', event)"
+                                    class="sub-service-link">Social Media Marketing</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('seo-services', event)"
+                                    class="sub-service-link">SEO</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('content-marketing', event)"
+                                    class="sub-service-link">Content Marketing</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('influencer-marketing', event)"
+                                    class="sub-service-link">Influencer Marketing</a>
+                                <a href="#"
+                                    onclick="closeMobileMenu(); return router.showService('email-marketing', event)"
+                                    class="sub-service-link">Email Marketing</a>
+                            </div>
+                        </div>
+
+                        <!-- Local Businesses -->
+                        <div class="category-item">
+                            <button class="category-toggle" onclick="toggleCategory(this)">
+                                <i class="fas fa-store cat-icon"></i>
+                                <span class="cat-label">Local Businesses</span>
+                                <i class="fas fa-chevron-down cat-chevron"></i>
+                            </button>
+                            <div class="sub-services">
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('plumbing', event)"
+                                    class="sub-service-link">Plumbing Services</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('hvac', event)"
+                                    class="sub-service-link">HVAC Companies</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('roofing', event)"
+                                    class="sub-service-link">Roofing Companies</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('real-estate', event)"
+                                    class="sub-service-link">Real Estate Agents</a>
+                                <a href="#" onclick="closeMobileMenu(); return router.showService('legal', event)"
+                                    class="sub-service-link">Legal/Law Firms</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Author -->
+                <a href="#" onclick="closeMobileMenu(); return router.navigate('author-view', event)" class="nav-link">
+                    <i class="fas fa-user"></i>Author
+                </a>
+
+                <!-- Contact -->
+                <a href="#contact"
+                    onclick="event.preventDefault(); closeMobileMenu(); document.getElementById('contact').scrollIntoView({behavior:'smooth'});"
+                    class="nav-link">
+                    <i class="fas fa-envelope"></i>Contact
+                </a>
+            </nav>
+
+            <div class="mobile-cta">
+                <a href="#contact"
+                    onclick="event.preventDefault(); closeMobileMenu(); document.getElementById('contact').scrollIntoView({behavior:'smooth'});">
+                    <i class="fas fa-calendar-check mr-2"></i>Get Started
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOME VIEW -->
+    <main id="home-view">
+        <!-- HERO -->
+        <section class="relative min-h-screen bg-slate-900 flex items-center overflow-hidden">
+            <canvas id="canvas-bg"></canvas>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Side - Text Content -->
+                    <div class="text-center lg:text-left hero-mobile-center" data-aos="fade-right">
+                        <span
+                            class="hero-badge inline-block px-3 py-2 sm:px-4 bg-brand-600/20 text-brand-500 rounded-full text-xs sm:text-sm font-medium mb-4 sm:mb-6 border border-brand-500/30">
+                            <i class="fas fa-star mr-1 sm:mr-2"></i>Partner with the top 1% of Global Talent
+                        </span>
+                        <h1
+                            class="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-white mb-4 sm:mb-6 leading-tight">
+                            Driven by Data,<br><span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-cyan-400">Powered
+                                by
+                                People.</span>
+                        </h1>
+                        <p
+                            class="hero-subtitle text-base sm:text-lg md:text-xl text-slate-300 max-w-xl mx-auto lg:mx-0 mb-8 sm:mb-10">
+                            Transform your business with our elite HR Consulting, cutting-edge IT Services, and
+                            results-driven Performance Marketing solutions.
+                        </p>
+                        <div
+                            class="hero-cta-container flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+                            <a href="#contact"
+                                onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'});"
+                                class="px-6 sm:px-8 py-3 sm:py-4 bg-gold-500 hover:bg-gold-600 text-white font-bold rounded-full transition shadow-xl shadow-gold-500/40 text-base sm:text-lg text-center">
+                                <i class="fas fa-calendar-check mr-2"></i>Book a Consultation
+                            </a>
+                            <a href="#services"
+                                class="px-6 sm:px-8 py-3 sm:py-4 glass text-white font-bold rounded-full transition hover:bg-white/20 text-base sm:text-lg text-center">
+                                <i class="fas fa-th-large mr-2"></i>Explore Services
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Right Side - Image -->
+                    <div class="hidden lg:flex justify-center items-center" data-aos="fade-left" data-aos-delay="200">
+                        <div class="relative float-animation" style="margin-right: -80px;">
+                            <!-- Subtle Ambient Glow -->
+                            <div class="absolute -inset-20 hero-glow"
+                                style="background: radial-gradient(ellipse at center, rgba(201, 169, 98, 0.15) 0%, rgba(14, 165, 233, 0.08) 40%, transparent 70%); filter: blur(80px);">
+                            </div>
+                            <!-- Image Container - Ultra Smooth Fade -->
+                            <div class="relative z-10"
+                                style="mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.1) 5%, rgba(0,0,0,0.4) 15%, rgba(0,0,0,0.8) 25%, black 35%, black 65%, rgba(0,0,0,0.8) 75%, rgba(0,0,0,0.4) 85%, rgba(0,0,0,0.1) 95%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.1) 5%, rgba(0,0,0,0.4) 15%, rgba(0,0,0,0.8) 25%, black 35%, black 65%, rgba(0,0,0,0.8) 75%, rgba(0,0,0,0.4) 85%, rgba(0,0,0,0.1) 95%, transparent 100%);">
+                                <img src="home.png" alt="Talent Core Association" class="hero-image w-full max-w-3xl"
+                                    style="max-height: 650px; object-fit: contain; mix-blend-mode: screen; filter: brightness(1.15) contrast(1.1) saturate(1.2); opacity: 0.95;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                <a href="#features" class="text-white/50 hover:text-white transition"><i
+                        class="fas fa-chevron-down text-2xl"></i></a>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="py-16 sm:py-20 lg:py-24"
+            style="background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 sm:mb-16" data-aos="fade-up">
+                    <span class="text-brand-600 font-semibold uppercase tracking-wider text-sm">Why Choose Us</span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mt-2 text-slate-800">Unmatched Excellence</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+                    <div class="feature-card bg-white rounded-2xl overflow-hidden transition-all duration-300 ease-in-out cursor-pointer"
+                        style="padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05);" data-aos="fade-up"
+                        data-aos-delay="0">
+                        <div class="w-16 h-16 bg-brand-600 rounded-xl flex items-center justify-center mb-6"><i
+                                class="fas fa-brain text-3xl text-white"></i></div>
+                        <h3 class="text-xl font-bold mb-3" style="color: #1e293b;">AI-Powered Insights</h3>
+                        <p style="color: #64748B;">Leverage cutting-edge AI and machine learning to make smarter
+                            business
+                            decisions.</p>
+                    </div>
+                    <div class="feature-card bg-white rounded-2xl overflow-hidden transition-all duration-300 ease-in-out cursor-pointer"
+                        style="padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05);" data-aos="fade-up"
+                        data-aos-delay="100">
+                        <div class="w-16 h-16 bg-brand-600 rounded-xl flex items-center justify-center mb-6"><i
+                                class="fas fa-users text-3xl text-white"></i></div>
+                        <h3 class="text-xl font-bold mb-3" style="color: #1e293b;">Elite Talent Network</h3>
+                        <p style="color: #64748B;">Access pre-vetted professionals from the top 1% of their respective
+                            fields.</p>
+                    </div>
+                    <div class="feature-card bg-white rounded-2xl overflow-hidden transition-all duration-300 ease-in-out cursor-pointer"
+                        style="padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05);" data-aos="fade-up"
+                        data-aos-delay="200">
+                        <div class="w-16 h-16 bg-brand-600 rounded-xl flex items-center justify-center mb-6"><i
+                                class="fas fa-chart-line text-3xl text-white"></i></div>
+                        <h3 class="text-xl font-bold mb-3" style="color: #1e293b;">Proven ROI</h3>
+                        <p style="color: #64748B;">Our data-driven approach consistently delivers measurable results and
+                            growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-brand-600 font-semibold uppercase tracking-wider">Our Services</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2">Comprehensive Solutions</h2>
+                </div>
+
+                <!-- HR Consulting -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center" data-aos="fade-right"><i
+                            class="fas fa-user-tie text-brand-600 mr-3"></i>HR Consulting</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up">
+                            <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-lightbulb text-2xl text-brand-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">HR Solutions & Consulting</h4>
+                            <p class="text-slate-600 text-sm mb-4">Strategic HR, Smart Results.</p>
+                            <button onclick="router.showService('hr-solutions')"
+                                class="learn-more-btn text-sm font-semibold text-brand-600 border border-brand-600 px-4 py-2 rounded-full hover:bg-brand-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="50">
+                            <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-users-cog text-2xl text-brand-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Recruitment Process Outsourcing</h4>
+                            <p class="text-slate-600 text-sm mb-4">Hiring, Handled Seamlessly.</p>
+                            <button onclick="router.showService('rpo')"
+                                class="learn-more-btn text-sm font-semibold text-brand-600 border border-brand-600 px-4 py-2 rounded-full hover:bg-brand-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-cogs text-2xl text-brand-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Managed Services</h4>
+                            <p class="text-slate-600 text-sm mb-4">Operations, Optimized Daily.</p>
+                            <button onclick="router.showService('managed-services')"
+                                class="learn-more-btn text-sm font-semibold text-brand-600 border border-brand-600 px-4 py-2 rounded-full hover:bg-brand-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="150">
+                            <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-user-plus text-2xl text-brand-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Staffing Solutions</h4>
+                            <p class="text-slate-600 text-sm mb-4">Right Talent, Right Time.</p>
+                            <button onclick="router.showService('staffing-solutions')"
+                                class="learn-more-btn text-sm font-semibold text-brand-600 border border-brand-600 px-4 py-2 rounded-full hover:bg-brand-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IT Services -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center" data-aos="fade-right"><i
+                            class="fas fa-laptop-code text-cyan-600 mr-3"></i>IT Services</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up">
+                            <div class="w-14 h-14 bg-cyan-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-mobile-alt text-2xl text-cyan-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">App Development</h4>
+                            <p class="text-slate-600 text-sm mb-4">Innovate Through Mobile.</p>
+                            <button onclick="router.showService('app-development')"
+                                class="learn-more-btn text-sm font-semibold text-cyan-600 border border-cyan-600 px-4 py-2 rounded-full hover:bg-cyan-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="50">
+                            <div class="w-14 h-14 bg-cyan-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-globe text-2xl text-cyan-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Website Development</h4>
+                            <p class="text-slate-600 text-sm mb-4">Crafting Digital Experiences.</p>
+                            <button onclick="router.showService('website-development')"
+                                class="learn-more-btn text-sm font-semibold text-cyan-600 border border-cyan-600 px-4 py-2 rounded-full hover:bg-cyan-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-14 h-14 bg-cyan-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-cloud text-2xl text-cyan-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Cloud Services</h4>
+                            <p class="text-slate-600 text-sm mb-4">Secure, Scalable, Smart.</p>
+                            <button onclick="router.showService('cloud-services')"
+                                class="learn-more-btn text-sm font-semibold text-cyan-600 border border-cyan-600 px-4 py-2 rounded-full hover:bg-cyan-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="150">
+                            <div class="w-14 h-14 bg-cyan-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-handshake text-2xl text-cyan-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">CRM</h4>
+                            <p class="text-slate-600 text-sm mb-4">Relationships That Grow.</p>
+                            <button onclick="router.showService('crm')"
+                                class="learn-more-btn text-sm font-semibold text-cyan-600 border border-cyan-600 px-4 py-2 rounded-full hover:bg-cyan-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BPO -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center" data-aos="fade-right"><i
+                            class="fas fa-building text-purple-600 mr-3"></i>BPO</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up">
+                            <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-shield-alt text-2xl text-purple-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Insurance Agencies</h4>
+                            <p class="text-slate-600 text-sm mb-4">Protect your future.</p>
+                            <button onclick="router.showService('insurance')"
+                                class="learn-more-btn text-sm font-semibold text-purple-600 border border-purple-600 px-4 py-2 rounded-full hover:bg-purple-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="50">
+                            <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-heartbeat text-2xl text-purple-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Health Care</h4>
+                            <p class="text-slate-600 text-sm mb-4">Care for wellness.</p>
+                            <button onclick="router.showService('healthcare')"
+                                class="learn-more-btn text-sm font-semibold text-purple-600 border border-purple-600 px-4 py-2 rounded-full hover:bg-purple-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-coins text-2xl text-purple-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Fintech Companies</h4>
+                            <p class="text-slate-600 text-sm mb-4">Innovate your finances.</p>
+                            <button onclick="router.showService('fintech')"
+                                class="learn-more-btn text-sm font-semibold text-purple-600 border border-purple-600 px-4 py-2 rounded-full hover:bg-purple-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="150">
+                            <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-rocket text-2xl text-purple-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">SaaS & Tech</h4>
+                            <p class="text-slate-600 text-sm mb-4">Drive your innovation.</p>
+                            <button onclick="router.showService('saas-tech')"
+                                class="learn-more-btn text-sm font-semibold text-purple-600 border border-purple-600 px-4 py-2 rounded-full hover:bg-purple-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketing -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center" data-aos="fade-right"><i
+                            class="fas fa-bullhorn text-rose-600 mr-3"></i>Marketing</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up">
+                            <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-chart-line text-2xl text-rose-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Performance Marketing</h4>
+                            <p class="text-slate-600 text-sm mb-4">Maximize your ROI.</p>
+                            <button onclick="router.showService('performance-marketing')"
+                                class="learn-more-btn text-sm font-semibold text-rose-600 border border-rose-600 px-4 py-2 rounded-full hover:bg-rose-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="50">
+                            <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-code text-2xl text-rose-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Website Development</h4>
+                            <p class="text-slate-600 text-sm mb-4">Build your online home.</p>
+                            <button onclick="router.showService('website-development')"
+                                class="learn-more-btn text-sm font-semibold text-rose-600 border border-rose-600 px-4 py-2 rounded-full hover:bg-rose-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fab fa-facebook text-2xl text-rose-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Social Media Marketing</h4>
+                            <p class="text-slate-600 text-sm mb-4">Connect and engage.</p>
+                            <button onclick="router.showService('social-media-marketing')"
+                                class="learn-more-btn text-sm font-semibold text-rose-600 border border-rose-600 px-4 py-2 rounded-full hover:bg-rose-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="150">
+                            <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-search text-2xl text-rose-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Search Engine Optimization</h4>
+                            <p class="text-slate-600 text-sm mb-4">Get found easily.</p>
+                            <button onclick="router.showService('seo-services')"
+                                class="learn-more-btn text-sm font-semibold text-rose-600 border border-rose-600 px-4 py-2 rounded-full hover:bg-rose-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-pen-nib text-2xl text-rose-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Content Marketing</h4>
+                            <p class="text-slate-600 text-sm mb-4">Share your story.</p>
+                            <button onclick="router.showService('content-marketing')"
+                                class="learn-more-btn text-sm font-semibold text-rose-600 border border-rose-600 px-4 py-2 rounded-full hover:bg-rose-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="250">
+                            <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-star text-2xl text-rose-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Influencer Marketing</h4>
+                            <p class="text-slate-600 text-sm mb-4">Amplify your voice.</p>
+                            <button onclick="router.showService('influencer-marketing')"
+                                class="learn-more-btn text-sm font-semibold text-rose-600 border border-rose-600 px-4 py-2 rounded-full hover:bg-rose-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                        <div class="service-card bg-white p-6 rounded-2xl shadow-lg border border-slate-100"
+                            data-aos="fade-up" data-aos-delay="300">
+                            <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-4"><i
+                                    class="fas fa-envelope text-2xl text-rose-600"></i></div>
+                            <h4 class="font-bold text-lg mb-2">Email Marketing</h4>
+                            <p class="text-slate-600 text-sm mb-4">Nurture your leads.</p>
+                            <button onclick="router.showService('email-marketing')"
+                                class="learn-more-btn text-sm font-semibold text-rose-600 border border-rose-600 px-4 py-2 rounded-full hover:bg-rose-600 hover:text-white transition">Learn
+                                More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT/STATS -->
+        <section id="about" class="py-24 bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div data-aos="fade-right">
+                        <span class="text-brand-500 font-semibold uppercase tracking-wider">About Us</span>
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mt-2 mb-6">Transforming Businesses Since
+                            2015</h2>
+                        <p class="text-slate-300 text-lg mb-6">Talent Core Association is a premier corporate agency
+                            dedicated
+                            to empowering businesses through strategic HR consulting, innovative IT solutions, and
+                            data-driven performance marketing.</p>
+                        <p class="text-slate-400 mb-8">Our team of industry experts combines deep expertise with
+                            cutting-edge technology to deliver measurable results that drive growth and competitive
+                            advantage.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#contact"
+                                onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'});"
+                                class="inline-flex items-center px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full transition">
+                                Learn More <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                            <a href="#" onclick="return router.navigate('author-view', event)"
+                                class="inline-flex items-center px-6 py-3 border-2 border-brand-500 text-brand-500 hover:bg-brand-500 hover:text-white font-semibold rounded-full transition">
+                                <i class="fas fa-user mr-2"></i>About the Author
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6" data-aos="fade-left">
+                        <div class="bg-slate-800 p-8 rounded-2xl text-center">
+                            <div class="text-4xl md:text-5xl font-bold text-brand-500 mb-2"><span class="counter"
+                                    data-target="500">0</span>+</div>
+                            <p class="text-slate-300">Experts Hired</p>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-2xl text-center">
+                            <div class="text-4xl md:text-5xl font-bold text-brand-500 mb-2"><span class="counter"
+                                    data-target="200">0</span>+</div>
+                            <p class="text-slate-300">Projects Delivered</p>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-2xl text-center">
+                            <div class="text-4xl md:text-5xl font-bold text-brand-500 mb-2"><span class="counter"
+                                    data-target="98">0</span>%</div>
+                            <p class="text-slate-300">Client Satisfaction</p>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-2xl text-center">
+                            <div class="text-4xl md:text-5xl font-bold text-brand-500 mb-2"><span class="counter"
+                                    data-target="15">0</span>+</div>
+                            <p class="text-slate-300">Countries Served</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-24 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-brand-600 font-semibold uppercase tracking-wider">FAQ</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2">Common Questions</h2>
+                </div>
+                <div class="space-y-4" data-aos="fade-up">
+                    <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                        <button
+                            class="accordion-header w-full flex items-center justify-between p-6 text-left font-semibold text-lg hover:bg-slate-50 transition">
+                            What industries do you specialize in?
+                            <i class="fas fa-chevron-down accordion-icon transition-transform"></i>
+                        </button>
+                        <div class="accordion-content px-6 bg-slate-50">
+                            <p class="pb-6 text-slate-600">We serve a diverse range of industries including Technology,
+                                Healthcare, Finance, Manufacturing, and Retail. Our solutions are customized to meet the
+                                unique challenges of each sector.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                        <button
+                            class="accordion-header w-full flex items-center justify-between p-6 text-left font-semibold text-lg hover:bg-slate-50 transition">
+                            How long does a typical project take?
+                            <i class="fas fa-chevron-down accordion-icon transition-transform"></i>
+                        </button>
+                        <div class="accordion-content px-6 bg-slate-50">
+                            <p class="pb-6 text-slate-600">Project timelines vary based on scope and complexity. HR
+                                consulting engagements typically run 4-12 weeks, IT projects 2-6 months, and marketing
+                                campaigns are usually ongoing with monthly performance reviews.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                        <button
+                            class="accordion-header w-full flex items-center justify-between p-6 text-left font-semibold text-lg hover:bg-slate-50 transition">
+                            Do you offer ongoing support?
+                            <i class="fas fa-chevron-down accordion-icon transition-transform"></i>
+                        </button>
+                        <div class="accordion-content px-6 bg-slate-50">
+                            <p class="pb-6 text-slate-600">Absolutely! We offer comprehensive support packages including
+                                24/7 technical assistance, quarterly strategy reviews, and dedicated account management
+                                for all our clients.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                        <button
+                            class="accordion-header w-full flex items-center justify-between p-6 text-left font-semibold text-lg hover:bg-slate-50 transition">
+                            What is your pricing model?
+                            <i class="fas fa-chevron-down accordion-icon transition-transform"></i>
+                        </button>
+                        <div class="accordion-content px-6 bg-slate-50">
+                            <p class="pb-6 text-slate-600">We offer flexible pricing models including project-based,
+                                retainer, and performance-based arrangements. Contact us for a custom quote tailored to
+                                your specific needs and budget.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                        <button
+                            class="accordion-header w-full flex items-center justify-between p-6 text-left font-semibold text-lg hover:bg-slate-50 transition">
+                            How do I get started?
+                            <i class="fas fa-chevron-down accordion-icon transition-transform"></i>
+                        </button>
+                        <div class="accordion-content px-6 bg-slate-50">
+                            <p class="pb-6 text-slate-600">Simply fill out our contact form or book a free consultation.
+                                Our team will reach out within 24 hours to discuss your needs and propose a tailored
+                                solution.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT/FOOTER -->
+        <footer id="contact" class="bg-slate-900 pt-16 sm:pt-20 lg:pt-24 pb-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 mb-12 sm:mb-16">
+                    <div data-aos="fade-right" class="text-center lg:text-left">
+                        <span class="text-brand-500 font-semibold uppercase tracking-wider text-sm">Contact Us</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4 sm:mb-6">Let's Build Something
+                            Great</h2>
+                        <p class="text-slate-400 mb-8">Ready to transform your business? Get in touch with our team and
+                            let's discuss how we can help you achieve your goals.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center text-slate-300"><i
+                                    class="fas fa-envelope text-brand-500 w-8"></i>contact@thetalentcore.com</div>
+                            <div class="flex items-center text-slate-300"><i
+                                    class="fas fa-phone text-brand-500 w-8"></i>+1 (555) 123-4567</div>
+                            <div class="flex items-center text-slate-300"><i
+                                    class="fas fa-map-marker-alt text-brand-500 w-8"></i>123 Business Ave, Suite 500,
+                                NYC</div>
+                        </div>
+                    </div>
+                    <form class="contact-form bg-slate-800 p-5 sm:p-6 lg:p-8 rounded-2xl" data-aos="fade-left"
+                        onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+                        <div class="grid sm:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
+                            <input type="text" placeholder="Your Name" required
+                                class="w-full px-4 py-3 bg-slate-700 text-white rounded-xl border border-slate-600 focus:border-brand-500 focus:outline-none transition">
+                            <input type="email" placeholder="Your Email" required
+                                class="w-full px-4 py-3 bg-slate-700 text-white rounded-xl border border-slate-600 focus:border-brand-500 focus:outline-none transition">
+                        </div>
+                        <input type="text" placeholder="Subject"
+                            class="w-full px-4 py-3 bg-slate-700 text-white rounded-xl border border-slate-600 focus:border-brand-500 focus:outline-none transition mb-4">
+                        <textarea placeholder="Your Message" rows="4" required
+                            class="w-full px-4 py-3 bg-slate-700 text-white rounded-xl border border-slate-600 focus:border-brand-500 focus:outline-none transition mb-4 resize-none"></textarea>
+                        <button type="submit"
+                            class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition">Send
+                            Message <i class="fas fa-paper-plane ml-2"></i></button>
+                    </form>
+                </div>
+                <div class="border-t border-slate-800 pt-6 sm:pt-8">
+                    <div class="footer-grid grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
+                        <div>
+                            <a href="#" onclick="return router.navigate('home-view', event)"
+                                class="inline-flex flex-col items-center mb-4">
+                                <img src="logo.png" alt="Talent Core Association" class="h-12 mb-0">
+                                <span class="text-xs font-bold tracking-wide leading-none"
+                                    style="color: #C9A962;">Talent Core Association</span>
+                                <span class="text-[9px] font-light tracking-wider leading-none mt-0.5"
+                                    style="color: #D4B872;">Generating Leads and Sales</span>
+                            </a>
+                            <p class="text-slate-400 text-sm text-center">Empowering businesses through strategic talent
+                                solutions and innovative technology.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                            <ul class="space-y-2 text-slate-400 text-sm">
+                                <li><a href="#" onclick="return router.navigate('home-view', event)"
+                                        class="hover:text-brand-500 transition">Home</a></li>
+                                <li><a href="#services" onclick="return scrollToSection('services', event)"
+                                        class="hover:text-brand-500 transition">Services</a></li>
+                                <li><a href="#about" onclick="return scrollToSection('about', event)"
+                                        class="hover:text-brand-500 transition">About Us</a></li>
+                                <li><a href="#faq" onclick="return scrollToSection('faq', event)"
+                                        class="hover:text-brand-500 transition">FAQ</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold mb-4">Services</h4>
+                            <ul class="space-y-2 text-slate-400 text-sm">
+                                <li><a href="#" onclick="return router.showService('hr-solutions', event)"
+                                        class="hover:text-brand-500 transition">HR Consulting</a></li>
+                                <li><a href="#" onclick="return router.showService('app-development', event)"
+                                        class="hover:text-brand-500 transition">IT Services</a></li>
+                                <li><a href="#" onclick="return router.showService('performance-marketing', event)"
+                                        class="hover:text-brand-500 transition">Marketing</a></li>
+                            </ul>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h4 class="text-white font-bold mb-4">Follow Us</h4>
+                            <div class="flex space-x-4 justify-center md:justify-start">
+                                <a href="javascript:void(0)" onclick="alert('LinkedIn coming soon!');"
+                                    class="w-10 h-10 bg-slate-800 hover:bg-brand-600 text-slate-400 hover:text-white rounded-full flex items-center justify-center transition"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                                <a href="javascript:void(0)" onclick="alert('Twitter/X coming soon!');"
+                                    class="w-10 h-10 bg-slate-800 hover:bg-brand-600 text-slate-400 hover:text-white rounded-full flex items-center justify-center transition"><i
+                                        class="fab fa-twitter"></i></a>
+                                <a href="javascript:void(0)" onclick="alert('Facebook coming soon!');"
+                                    class="w-10 h-10 bg-slate-800 hover:bg-brand-600 text-slate-400 hover:text-white rounded-full flex items-center justify-center transition"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="javascript:void(0)" onclick="alert('Instagram coming soon!');"
+                                    class="w-10 h-10 bg-slate-800 hover:bg-brand-600 text-slate-400 hover:text-white rounded-full flex items-center justify-center transition"><i
+                                        class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center text-slate-500 text-sm pt-8 border-t border-slate-800">
+                        &copy; 2024 Talent Core Association. All rights reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- SERVICE VIEW -->
+    <main id="service-view" class="view-hidden min-h-screen bg-slate-50">
+        <section class="bg-slate-900 pt-32 pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="return router.navigate('home-view', event)"
+                    class="text-brand-500 hover:text-brand-400 mb-6 inline-flex items-center transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                </button>
+                <div id="service-icon"
+                    class="w-20 h-20 bg-brand-600/20 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-cog text-4xl text-brand-500"></i>
+                </div>
+                <h1 id="service-title" class="text-4xl md:text-5xl font-bold text-white mb-4">Service Title</h1>
+                <p id="service-tagline" class="text-xl text-slate-300">Service tagline goes here.</p>
+            </div>
+        </section>
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg mb-8">
+                            <h2 class="text-2xl font-bold mb-4">Overview</h2>
+                            <p id="service-description" class="text-slate-600 leading-relaxed">Description content here.
+                            </p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                            <h2 class="text-2xl font-bold mb-6">Key Features</h2>
+                            <ul id="service-features" class="space-y-4"></ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div
+                            class="bg-gradient-to-br from-brand-600 to-brand-700 p-6 rounded-2xl text-white sticky top-28">
+                            <h3 class="text-xl font-bold mb-2">Book a Consultation</h3>
+                            <p class="text-white/80 text-sm mb-4">Fill out the form below and we'll get back to you
+                                within 24 hours.</p>
+                            <form id="service-consultation-form" class="space-y-3"
+                                onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon regarding this service.'); this.reset();">
+                                <input type="text" placeholder="Your Name" required
+                                    class="w-full px-4 py-2.5 bg-white/10 text-white placeholder-white/60 rounded-lg border border-white/20 focus:border-white focus:outline-none transition text-sm">
+                                <input type="email" placeholder="Your Email" required
+                                    class="w-full px-4 py-2.5 bg-white/10 text-white placeholder-white/60 rounded-lg border border-white/20 focus:border-white focus:outline-none transition text-sm">
+                                <input type="tel" placeholder="Phone Number"
+                                    class="w-full px-4 py-2.5 bg-white/10 text-white placeholder-white/60 rounded-lg border border-white/20 focus:border-white focus:outline-none transition text-sm">
+                                <textarea placeholder="Tell us about your needs" rows="3" required
+                                    class="w-full px-4 py-2.5 bg-white/10 text-white placeholder-white/60 rounded-lg border border-white/20 focus:border-white focus:outline-none transition text-sm resize-none"></textarea>
+                                <button type="submit"
+                                    class="w-full py-3 bg-white text-brand-600 font-bold rounded-xl text-center hover:bg-slate-100 transition">
+                                    <i class="fas fa-paper-plane mr-2"></i>Submit Request
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AUTHOR VIEW -->
+    <main id="author-view" class="view-hidden min-h-screen bg-slate-50">
+        <section
+            class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-32 pb-24 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-30">
+                <div class="absolute top-20 left-20 w-72 h-72 bg-brand-600 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-20 right-20 w-96 h-96 bg-cyan-500 rounded-full blur-3xl"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <button onclick="return router.navigate('home-view', event)"
+                    class="text-brand-500 hover:text-brand-400 mb-8 inline-flex items-center transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                </button>
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="float-animation">
+                        <div class="w-64 h-64 rounded-full bg-gradient-to-br from-brand-500 to-cyan-400 p-1">
+                            <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center">
+                                <i class="fas fa-user text-8xl text-brand-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <span class="text-brand-500 font-semibold uppercase tracking-wider">Meet the Creator</span>
+                        <h1 class="text-4xl md:text-5xl font-bold text-white mt-2 mb-4">Alex Developer</h1>
+                        <p class="text-xl text-slate-300 mb-6">Full Stack Developer & UI/UX Designer</p>
+                        <p class="text-slate-400 max-w-xl mb-8">Passionate about creating beautiful, functional web
+                            experiences. With 8+ years of experience in full-stack development and a keen eye for
+                            design, I transform ideas into digital reality.</p>
+                        <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                            <a href="#"
+                                class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full transition inline-flex items-center">
+                                <i class="fab fa-github mr-2"></i>GitHub
+                            </a>
+                            <a href="#"
+                                class="px-6 py-3 glass text-white font-semibold rounded-full transition hover:bg-white/20 inline-flex items-center">
+                                <i class="fab fa-linkedin-in mr-2"></i>LinkedIn
+                            </a>
+                            <a href="#"
+                                class="px-6 py-3 glass text-white font-semibold rounded-full transition hover:bg-white/20 inline-flex items-center">
+                                <i class="fas fa-globe mr-2"></i>Website
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-brand-600 font-semibold uppercase tracking-wider">Technologies</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Tech Stack</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <div
+                        class="tech-icon bg-white p-6 rounded-2xl shadow-lg text-center hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <i class="fab fa-html5 text-4xl text-orange-500 mb-3"></i>
+                        <p class="font-medium text-sm">HTML5</p>
+                    </div>
+                    <div
+                        class="tech-icon bg-white p-6 rounded-2xl shadow-lg text-center hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <i class="fab fa-css3-alt text-4xl text-blue-500 mb-3"></i>
+                        <p class="font-medium text-sm">CSS3</p>
+                    </div>
+                    <div
+                        class="tech-icon bg-white p-6 rounded-2xl shadow-lg text-center hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <i class="fab fa-js-square text-4xl text-yellow-500 mb-3"></i>
+                        <p class="font-medium text-sm">JavaScript</p>
+                    </div>
+                    <div
+                        class="tech-icon bg-white p-6 rounded-2xl shadow-lg text-center hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <i class="fab fa-react text-4xl text-cyan-500 mb-3"></i>
+                        <p class="font-medium text-sm">React</p>
+                    </div>
+                    <div
+                        class="tech-icon bg-white p-6 rounded-2xl shadow-lg text-center hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <i class="fab fa-node-js text-4xl text-green-600 mb-3"></i>
+                        <p class="font-medium text-sm">Node.js</p>
+                    </div>
+                    <div
+                        class="tech-icon bg-white p-6 rounded-2xl shadow-lg text-center hover:shadow-xl hover:-translate-y-2 transition-all">
+                        <i class="fas fa-wind text-4xl text-cyan-400 mb-3"></i>
+                        <p class="font-medium text-sm">Tailwind</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Service Data
+        const serviceData = {
+            // HR Consulting Services
+            'hr-solutions': { title: 'HR Solutions & Consulting', icon: 'fa-lightbulb', tagline: 'Strategic HR, Smart Results', description: 'Our comprehensive HR consulting services help organizations build strategic frameworks that drive business success. We provide expert guidance on workforce planning, organizational development, and HR transformation.', features: ['Strategic workforce planning', 'HR policy development', 'Organizational restructuring', 'Culture transformation', 'HR technology implementation'] },
+            'rpo': { title: 'Recruitment Process Outsourcing', icon: 'fa-users-cog', tagline: 'Hiring, Handled Seamlessly', description: 'End-to-end recruitment process outsourcing that streamlines your hiring operations. We manage everything from sourcing to onboarding, delivering quality hires at scale.', features: ['Full-cycle recruitment', 'Candidate sourcing & screening', 'Interview management', 'Employer branding', 'Onboarding support'] },
+            'managed-services': { title: 'Managed Services', icon: 'fa-cogs', tagline: 'Operations, Optimized Daily', description: 'Comprehensive managed services that handle your day-to-day HR operations. We optimize processes, reduce costs, and ensure compliance while you focus on your core business.', features: ['Payroll management', 'Benefits administration', 'Compliance management', 'HR helpdesk support', 'Vendor management'] },
+            'staffing-solutions': { title: 'Staffing Solutions', icon: 'fa-user-plus', tagline: 'Right Talent, Right Time', description: 'Flexible staffing solutions that adapt to your business needs. Whether you need temporary, permanent, or contract staff, we deliver the right talent when you need it.', features: ['Temporary staffing', 'Permanent placement', 'Contract-to-hire', 'Executive search', 'Volume hiring'] },
+            // IT Services
+            'app-development': { title: 'App Development', icon: 'fa-mobile-alt', tagline: 'Innovate Through Mobile', description: 'We build cutting-edge mobile applications that drive business growth. From iOS to Android, our apps deliver exceptional user experiences and robust functionality.', features: ['iOS & Android development', 'Cross-platform solutions', 'UI/UX design', 'App store optimization', 'Ongoing maintenance'] },
+            'website-development': { title: 'Website Development', icon: 'fa-globe', tagline: 'Crafting Digital Experiences', description: 'Custom website development that creates stunning, high-performance digital experiences. We build responsive, SEO-optimized websites that convert visitors into customers.', features: ['Custom web design', 'Responsive development', 'E-commerce solutions', 'CMS integration', 'Website maintenance'] },
+            'cloud-services': { title: 'Cloud Services', icon: 'fa-cloud', tagline: 'Secure, Scalable, Smart', description: 'Comprehensive cloud solutions that scale with your business. We help you migrate, manage, and optimize your cloud infrastructure for maximum efficiency.', features: ['Cloud migration', 'Infrastructure management', 'Security & compliance', 'Cost optimization', '24/7 monitoring'] },
+            'crm': { title: 'CRM', icon: 'fa-handshake', tagline: 'Relationships That Grow', description: 'Custom CRM solutions that help you build stronger customer relationships. We implement and customize CRM systems that drive sales and improve customer satisfaction.', features: ['CRM implementation', 'Custom integrations', 'Sales automation', 'Customer analytics', 'Training & support'] },
+            // BPO Services
+            'insurance': { title: 'Insurance Agencies', icon: 'fa-shield-alt', tagline: 'Protect your future', description: 'Specialized BPO services for insurance agencies. We handle claims processing, policy administration, and customer support so you can focus on growing your business.', features: ['Claims processing', 'Policy administration', 'Customer support', 'Underwriting support', 'Compliance management'] },
+            'healthcare': { title: 'Health Care', icon: 'fa-heartbeat', tagline: 'Care for wellness', description: 'Healthcare BPO solutions that improve patient care and operational efficiency. From medical billing to patient scheduling, we handle it all.', features: ['Medical billing', 'Patient scheduling', 'Medical coding', 'Revenue cycle management', 'Telehealth support'] },
+            'fintech': { title: 'Fintech Companies', icon: 'fa-coins', tagline: 'Innovate your finances', description: 'Fintech-focused BPO services that help you scale rapidly while maintaining compliance. We provide back-office support that keeps your operations running smoothly.', features: ['Transaction processing', 'KYC/AML compliance', 'Customer onboarding', 'Fraud detection', 'Financial reporting'] },
+            'saas-tech': { title: 'SaaS & Tech', icon: 'fa-rocket', tagline: 'Drive your innovation', description: 'BPO solutions designed for SaaS and tech companies. We provide technical support, customer success, and operational services that help you scale.', features: ['Technical support', 'Customer success', 'Data processing', 'Quality assurance', 'Content moderation'] },
+            // Marketing Services
+            'performance-marketing': { title: 'Performance Marketing', icon: 'fa-chart-line', tagline: 'Maximize your ROI', description: 'Data-driven performance marketing strategies that deliver measurable results. We optimize every campaign for maximum return on investment.', features: ['ROI optimization', 'Conversion tracking', 'Multi-channel campaigns', 'A/B testing', 'Performance analytics'] },
+            'social-media-marketing': { title: 'Social Media Marketing', icon: 'fa-facebook', tagline: 'Connect and engage', description: 'Strategic social media marketing that builds brand awareness and drives engagement across all major platforms.', features: ['Platform strategy', 'Content creation', 'Community management', 'Paid social campaigns', 'Social analytics'] },
+            'seo-services': { title: 'Search Engine Optimization', icon: 'fa-search', tagline: 'Get found easily', description: 'Comprehensive SEO strategies to improve your organic visibility and drive qualified traffic. We focus on sustainable, white-hat techniques that deliver long-term results.', features: ['Technical SEO audits', 'On-page optimization', 'Link building', 'Local SEO', 'Keyword research'] },
+            'content-marketing': { title: 'Content Marketing', icon: 'fa-pen-nib', tagline: 'Share your story', description: 'Strategic content creation that attracts, engages, and converts your target audience. We create compelling content that tells your brand story and drives action.', features: ['Content strategy', 'Blog writing', 'Video production', 'Infographics', 'Content distribution'] },
+            'influencer-marketing': { title: 'Influencer Marketing', icon: 'fa-star', tagline: 'Amplify your voice', description: 'Strategic influencer partnerships that amplify your brand message and reach new audiences through trusted voices in your industry.', features: ['Influencer discovery', 'Campaign management', 'Content collaboration', 'Performance tracking', 'Relationship management'] },
+            'email-marketing': { title: 'Email Marketing', icon: 'fa-envelope', tagline: 'Nurture your leads', description: 'Targeted email marketing campaigns that nurture leads and drive conversions. We create personalized email experiences that engage and convert.', features: ['Email strategy', 'Automation workflows', 'A/B testing', 'List segmentation', 'Performance analytics'] },
+            // Local Business Services
+            'plumbing': { title: 'Plumbing Services', icon: 'fa-wrench', tagline: 'Expert plumbing solutions', description: 'Comprehensive marketing and business solutions for plumbing companies. We help you reach more customers and grow your plumbing business.', features: ['Local SEO optimization', 'Lead generation', 'Reputation management', 'Website development', 'Social media marketing'] },
+            'hvac': { title: 'HVAC Companies', icon: 'fa-fan', tagline: 'Climate control experts', description: 'Specialized services for HVAC companies looking to expand their customer base. We provide tailored marketing and operational support.', features: ['Seasonal campaigns', 'Emergency service promotion', 'Customer retention', 'Service area expansion', 'Online booking systems'] },
+            'roofing': { title: 'Roofing Companies', icon: 'fa-home', tagline: 'Trusted roofing partners', description: 'Marketing and business development solutions for roofing contractors. We help you stand out in a competitive market.', features: ['Storm damage campaigns', 'Before/after showcases', 'Financing promotion', 'Insurance claim support', 'Review generation'] },
+            'real-estate': { title: 'Real Estate Agents', icon: 'fa-building', tagline: 'Your property experts', description: 'Digital marketing and lead generation services for real estate professionals. We help you connect with buyers and sellers effectively.', features: ['Property listing promotion', 'Virtual tour integration', 'Lead nurturing', 'CRM integration', 'Social media presence'] },
+            'legal': { title: 'Legal/Law Firms', icon: 'fa-balance-scale', tagline: 'Justice delivered', description: 'Marketing and client acquisition services for law firms. We help you build authority and attract qualified leads ethically and effectively.', features: ['Practice area marketing', 'Content marketing', 'Reputation management', 'Client intake optimization', 'Compliance-focused campaigns'] },
+            // Performance Marketing Sub-services
+            'ppc-advertising': { title: 'PPC Advertising', icon: 'fa-ad', tagline: 'Maximize ROI with targeted campaigns', description: 'Strategic pay-per-click campaigns across Google Ads, social platforms, and display networks. We optimize for conversions, not just clicks.', features: ['Campaign strategy', 'Ad creative development', 'Bid optimization', 'A/B testing', 'ROI reporting'] },
+            'social-media': { title: 'Social Media', icon: 'fa-hashtag', tagline: 'Build brand presence across all platforms', description: 'Full-service social media management to grow your audience and engagement across all major platforms.', features: ['Content strategy', 'Community management', 'Influencer partnerships', 'Paid social ads', 'Analytics & reporting'] }
+        };
+
+        // Router with History API support for proper back/forward navigation
+        const router = {
+            currentView: 'home-view',
+            currentService: null,
+
+            // Navigate to a view and push to browser history
+            navigate: function (viewId, event, skipPush = false) {
+                if (event) event.preventDefault();
+
+                // Hide all views
+                document.querySelectorAll('main').forEach(v => v.classList.add('view-hidden'));
+
+                // Show target view
+                const targetView = document.getElementById(viewId);
+                if (targetView) {
+                    targetView.classList.remove('view-hidden');
+                }
+
+                // Update current state
+                this.currentView = viewId;
+                this.currentService = null;
+
+                // Push to browser history (unless navigating from popstate)
+                if (!skipPush) {
+                    const state = { view: viewId, service: null };
+                    const hash = viewId === 'home-view' ? '' : '#' + viewId;
+                    history.pushState(state, '', window.location.pathname + hash);
+                }
+
+                window.scrollTo(0, 0);
+                AOS.refresh();
+                return false;
+            },
+
+            // Show a service page and push to browser history
+            showService: function (serviceKey, event, skipPush = false) {
+                if (event) event.preventDefault();
+
+                const s = serviceData[serviceKey];
+                if (!s) return false;
+
+                // Update service view content
+                document.getElementById('service-icon').innerHTML = `<i class="fas ${s.icon} text-4xl text-brand-500"></i>`;
+                document.getElementById('service-title').textContent = s.title;
+                document.getElementById('service-tagline').textContent = s.tagline;
+                document.getElementById('service-description').textContent = s.description;
+                document.getElementById('service-features').innerHTML = s.features.map(f => `<li class="flex items-start"><i class="fas fa-check-circle text-brand-600 mt-1 mr-3"></i><span class="text-slate-600">${f}</span></li>`).join('');
+
+                // Hide all views and show service view
+                document.querySelectorAll('main').forEach(v => v.classList.add('view-hidden'));
+                document.getElementById('service-view').classList.remove('view-hidden');
+
+                // Update current state
+                this.currentView = 'service-view';
+                this.currentService = serviceKey;
+
+                // Push to browser history (unless navigating from popstate)
+                if (!skipPush) {
+                    const state = { view: 'service-view', service: serviceKey };
+                    history.pushState(state, '', window.location.pathname + '#service-' + serviceKey);
+                }
+
+                window.scrollTo(0, 0);
+                AOS.refresh();
+                return false;
+            },
+
+            // Handle browser back/forward button
+            handlePopState: function (event) {
+                const state = event.state;
+
+                if (state) {
+                    if (state.service) {
+                        // Navigate to service page without pushing new history
+                        router.showService(state.service, null, true);
+                    } else if (state.view) {
+                        // Navigate to view without pushing new history
+                        router.navigate(state.view, null, true);
+                    }
+                } else {
+                    // No state means we're at the initial page or home
+                    // Check URL hash to determine where to go
+                    const hash = window.location.hash;
+                    if (hash) {
+                        if (hash.startsWith('#service-')) {
+                            const serviceKey = hash.replace('#service-', '');
+                            router.showService(serviceKey, null, true);
+                        } else {
+                            const viewId = hash.substring(1);
+                            if (document.getElementById(viewId)) {
+                                router.navigate(viewId, null, true);
+                            } else {
+                                router.navigate('home-view', null, true);
+                            }
+                        }
+                    } else {
+                        router.navigate('home-view', null, true);
+                    }
+                }
+            },
+
+            // Initialize router - handle initial page load with hash
+            init: function () {
+                // Set initial state
+                const hash = window.location.hash;
+                let initialView = 'home-view';
+                let initialService = null;
+
+                if (hash) {
+                    if (hash.startsWith('#service-')) {
+                        initialService = hash.replace('#service-', '');
+                        initialView = 'service-view';
+                    } else {
+                        const viewId = hash.substring(1);
+                        if (document.getElementById(viewId)) {
+                            initialView = viewId;
+                        }
+                    }
+                }
+
+                // Replace current history state with proper state object
+                history.replaceState({ view: initialView, service: initialService }, '', window.location.href);
+
+                // Navigate to initial view
+                if (initialService) {
+                    this.showService(initialService, null, true);
+                } else if (initialView !== 'home-view') {
+                    this.navigate(initialView, null, true);
+                }
+
+                // Listen for back/forward button
+                window.addEventListener('popstate', this.handlePopState);
+            }
+        };
+
+        // Initialize router on page load
+        router.init();
+
+        // Preloader
+        window.addEventListener('load', () => { setTimeout(() => { const p = document.getElementById('preloader'); p.style.opacity = '0'; setTimeout(() => p.style.display = 'none', 500); }, 800); });
+
+        // AOS Init
+        AOS.init({ duration: 800, once: true });
+
+        // Premium Mobile Navigation Drawer
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        let scrollPosition = 0;
+
+        function openMobileMenu() {
+            // Store scroll position and lock body
+            scrollPosition = window.pageYOffset;
+            document.body.classList.add('menu-open');
+            document.body.style.top = `-${scrollPosition}px`;
+
+            // Show overlay and slide in menu
+            mobileMenuOverlay.classList.add('active');
+            mobileMenu.classList.add('open');
+        }
+
+        function closeMobileMenu() {
+            // Hide menu and overlay
+            mobileMenu.classList.remove('open');
+            mobileMenuOverlay.classList.remove('active');
+
+            // Restore body scroll
+            document.body.classList.remove('menu-open');
+            document.body.style.top = '';
+            window.scrollTo(0, scrollPosition);
+
+            // Reset all accordions when menu closes
+            resetMobileAccordions();
+        }
+
+        // Reset all accordions to closed state
+        function resetMobileAccordions() {
+            const servicesToggle = document.querySelector('.services-toggle');
+            const servicesCategories = document.getElementById('services-categories');
+
+            if (servicesToggle) servicesToggle.classList.remove('active');
+            if (servicesCategories) servicesCategories.classList.remove('open');
+
+            document.querySelectorAll('.category-toggle').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.sub-services').forEach(el => {
+                el.classList.remove('open');
+            });
+        }
+
+        // Toggle main Services accordion
+        function toggleServicesMenu() {
+            const toggle = document.querySelector('.services-toggle');
+            const categories = document.getElementById('services-categories');
+
+            toggle.classList.toggle('active');
+            categories.classList.toggle('open');
+
+            // If closing Services, close all categories too
+            if (!categories.classList.contains('open')) {
+                document.querySelectorAll('.category-toggle').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelectorAll('.sub-services').forEach(el => {
+                    el.classList.remove('open');
+                });
+            }
+        }
+
+        // Toggle individual service category (only one at a time)
+        function toggleCategory(button) {
+            const categoryItem = button.closest('.category-item');
+            const subServices = categoryItem.querySelector('.sub-services');
+            const isOpen = button.classList.contains('active');
+
+            // Close all other categories first
+            document.querySelectorAll('.category-toggle').forEach(btn => {
+                if (btn !== button) {
+                    btn.classList.remove('active');
+                    btn.closest('.category-item').querySelector('.sub-services').classList.remove('open');
+                }
+            });
+
+            // Toggle current category
+            if (isOpen) {
+                button.classList.remove('active');
+                subServices.classList.remove('open');
+            } else {
+                button.classList.add('active');
+                subServices.classList.add('open');
+            }
+        }
+
+        // Event listeners
+        mobileBtn.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Utility function for smooth scrolling with header offset
+        function scrollToSection(sectionId, event) {
+            if (event) event.preventDefault();
+
+            const section = document.getElementById(sectionId);
+            if (!section) return false;
+
+            // Get navbar height for offset (accounts for fixed header)
+            const navbarHeight = 80;
+            const sectionTop = section.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+
+            window.scrollTo({
+                top: sectionTop,
+                behavior: 'smooth'
+            });
+
+            // Focus the section for accessibility
+            section.setAttribute('tabindex', '-1');
+            setTimeout(() => section.focus(), 500);
+
+            return false;
+        }
+
+        // Make scrollToSection globally available
+        window.scrollToSection = scrollToSection;
+
+        // Pop-in Sticky Navigation (MediaGoats style)
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = 0;
+        let hasScrolled = false;
+        let isSticky = false;
+
+        function handleNavScroll() {
+            const currentScrollY = window.scrollY;
+
+            // First scroll detection - trigger the pop-in effect
+            if (!hasScrolled && currentScrollY > 50) {
+                hasScrolled = true;
+                // Hide navbar first
+                navbar.classList.add('nav-hidden');
+
+                // After brief delay, make it sticky and visible
+                setTimeout(() => {
+                    navbar.classList.add('nav-sticky');
+                    navbar.classList.remove('nav-hidden');
+                    navbar.classList.add('nav-visible');
+                    isSticky = true;
+                }, 300);
+            }
+
+            // If we're at the top, reset to initial state
+            if (currentScrollY <= 0) {
+                hasScrolled = false;
+                isSticky = false;
+                navbar.classList.remove('nav-sticky', 'nav-hidden', 'nav-visible', 'glass-dark');
+            }
+
+            // Add glass effect when scrolled
+            if (currentScrollY > 50 && isSticky) {
+                navbar.classList.add('glass-dark');
+            }
+
+            lastScrollY = currentScrollY;
+        }
+
+        window.addEventListener('scroll', handleNavScroll);
+
+        // 3D Tilt Effect for Feature Cards (Unmatched Excellence)
+        VanillaTilt.init(document.querySelectorAll('.feature-card'), {
+            max: 15,              // Max tilt in degrees
+            speed: 400,           // Transition speed in ms
+            scale: 1.03,          // Scale on hover
+            glare: true,          // Enable glare effect
+            'max-glare': 0.3,     // Max glare opacity
+            perspective: 1000,    // Perspective value
+            easing: 'cubic-bezier(.03,.98,.52,.99)'
+        });
+
+        // 3D Tilt Effect for other tilt-cards
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.dataset.target;
+                    const duration = 2000;
+                    const start = performance.now();
+                    const update = now => {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        counter.textContent = Math.floor(progress * target);
+                        if (progress < 1) requestAnimationFrame(update);
+                    };
+                    requestAnimationFrame(update);
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => observer.observe(c));
+
+        // FAQ Accordion
+        document.querySelectorAll('.accordion-header').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                document.querySelectorAll('.accordion-item').forEach(i => { if (i !== item) i.classList.remove('active'); });
+                item.classList.toggle('active');
+            });
+        });
+
+        // Canvas Particle Network
+        const canvas = document.getElementById('canvas-bg');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouse = { x: null, y: null };
+            const resize = () => { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; };
+            resize();
+            window.addEventListener('resize', resize);
+            canvas.addEventListener('mousemove', e => { const rect = canvas.getBoundingClientRect(); mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top; });
+            canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+            class Particle {
+                constructor() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.vx = (Math.random() - 0.5) * 0.5; this.vy = (Math.random() - 0.5) * 0.5; this.radius = Math.random() * 2 + 1; }
+                update() { this.x += this.vx; this.y += this.vy; if (this.x < 0 || this.x > canvas.width) this.vx *= -1; if (this.y < 0 || this.y > canvas.height) this.vy *= -1; if (mouse.x) { const dx = this.x - mouse.x, dy = this.y - mouse.y, dist = Math.sqrt(dx * dx + dy * dy); if (dist < 150) { this.x += dx * 0.02; this.y += dy * 0.02; } } }
+                draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.fillStyle = 'rgba(14, 165, 233, 0.6)'; ctx.fill(); }
+            }
+            for (let i = 0; i < 80; i++) particles.push(new Particle());
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y, dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) { ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.strokeStyle = `rgba(14, 165, 233, ${0.3 - dist / 400})`; ctx.stroke(); }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+
+</html>
